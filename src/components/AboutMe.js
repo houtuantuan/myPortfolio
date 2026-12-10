@@ -1,258 +1,106 @@
 import React from 'react'
-import { Box, Container } from '@mui/system'
-import Button from '@mui/material/Button'
-import { useRef } from 'react'
-import Avatar from '@mui/material/Avatar'
-import Card from '@mui/material/Card'
-import Stack from '@mui/material/Stack'
-import html5 from './icons/icons8-html-5-96.png'
-import css3 from './icons/icons8-css3-96.png'
-import javascript from './icons/icons8-javascript-48.png'
-import expressjs from './icons/icons8-express-js-80.png'
-import nodejs from './icons/icons8-node-js-96.png'
-import bootstrap from './icons/icons8-bootstrap-96.png'
-import mui from './icons/icons8-material-ui-96.png'
-import mongodb from './icons/icons8-mongodb-a-cross-platform-document-oriented-database-program-96.png'
-import reactlogo from './icons/icons8-react-96.png'
-import git from './icons/icons8-git-96.png'
-import githublogo from './icons/icons8-github-100.png'
-import angular from './icons/icons8-angular-48.png'
-import nextJs from './icons/icons8-nextjs-96.png'
 
+const experience = [
+  {
+    role: 'Frontend-Entwicklerin',
+    company: 'Pinuts Media & Science GmbH, Berlin',
+    period: '09/2024 – heute',
+    intro: 'Digitalagentur für Unternehmenswebsites und Portale. Projekte für neun Kunden aus öffentlichem Sektor, Luftfahrt und Finanzwesen, meist mehrere parallel.',
+    highlights: [
+      'Zentrale Funktionen eines React-Self-Service-Portals für die kommunale Abfallwirtschaft auf SAP OData entwickelt, darunter Abfallleistungen, Containeränderungen, Kontoauswahl, Dashboard und Formulare. Authentifizierte API-Aufrufe zentralisiert und Endlos-Retries bei HTTP-Fehlern behoben.',
+      'Einen Recyclinghof-Finder mit Karte, Standort-Clustering, Suche, Filtern und Detailansichten entwickelt. Die Mock-API am geplanten Backend-Vertrag ausgerichtet.',
+      'Concludis in Karriereseiten integriert und Ausbildung, Zero Waste Agentur sowie Brandportal in einer gemeinsamen Multisite-Codebasis weiterentwickelt. Das Brandportal um Login-Schutz und teambezogene Zugriffsprüfung ergänzt.',
+      'Rund 25 redaktionell pflegbare Scrivito-Widgets und interaktive Funktionen für den Flughafenbetrieb entwickelt, darunter Flugzielkarte und Parkplatzbuchung.',
+      'Serverless-REST-APIs für Gutscheine, Warnmeldungen und Darksite einer Passagier-App mit Node.js, AWS Lambda, API Gateway und AWS SAM umgesetzt. Dabei Paginierung, Bildauslieferung, CORS und Zugriffsschutz berücksichtigt.',
+      'Lambda@Edge-Funktionen für URLs ohne Unterscheidung von Groß- und Kleinschreibung mit 301-Weiterleitungen sowie Download-Kurzlinks und einen Download-Proxy mit serverseitigem DAM-Token entwickelt.',
+      'Den Großteil der Frontend-Arbeit für ein Barrierefreiheitsprojekt nach WCAG 2.1 AA mit rund 60 Komponenten umgesetzt. Rechner, Tabellen und Suche für Tastatur und Screenreader verbessert, das LCP-Bild priorisiert und ausgewählte Widgets verzögert geladen.',
+      'Eine Komponentenbibliothek und zentrale Widgets mit React 19, TypeScript, Vite und Storybook aufgebaut sowie Microsoft-Dynamics-Formulare und Bynder integriert.',
+      'Eine GitLab-Jira-Integration für CI/CD-Preview-Deployments konzipiert und als Proof of Concept getestet, damit Release- und Feature-Preview-Links im zugehörigen Jira-Ticket sichtbar sind.'
+    ]
+  },
+  {
+    role: 'Frontend-Entwicklerin',
+    company: 'Lohmann & Birkner checkpoint GmbH, Berlin',
+    period: '08/2023 – 08/2024',
+    intro: 'Softwareanbieter im Gesundheitswesen.',
+    highlights: [
+      'Interaktive Weboberflächen mit Angular, React, TypeScript und Next.js entwickelt und REST-APIs integriert.',
+      'An einer gemeinsamen Codebasis für Web-, Desktop- und mobile Anwendungen mitentwickelt und OAuth 2.0 mit PKCE umgesetzt.',
+      'Anwendungen mit Docker containerisiert und auf Firebase sowie Vercel bereitgestellt.'
+    ]
+  },
+  {
+    role: 'Geschäftsführungsassistentin',
+    company: 'embeddeers GmbH, Berlin',
+    period: '08/2021 – 11/2022',
+    highlights: ['Interne Geschäftsprozesse unterstützt, Prozessoptimierung begleitet und an TISAX-Projekten mitgearbeitet.']
+  }
+]
 
-import ts from './icons/icons8-typescript-48.png'
-import List from '@mui/material/List'
+const skills = [
+  ['Frontend und CMS', 'React, Angular, Next.js, Scrivito, HTML5, SCSS, Tailwind CSS'],
+  ['Programmiersprachen', 'TypeScript, JavaScript, Python (Projektpraxis)'],
+  ['Backend und APIs', 'Node.js, Express.js, FastAPI, REST, SAP OData, OAuth 2.0, MongoDB'],
+  ['Cloud und CI/CD', 'AWS Lambda, Lambda@Edge, API Gateway, CloudFront, S3, AWS SAM, CodePipeline, GitLab CI/CD, Docker'],
+  ['Qualität und Barrierefreiheit', 'Jest, React Testing Library, Storybook, WCAG 2.1 AA, BITV, ARIA, Tastatur- und Screenreader-Tests'],
+  ['KI-Anwendungen', 'Gemini API, Embeddings, semantische Suche, Claude Code']
+]
 
-import Typography from '@mui/material/Typography'
-import ListItemButton from '@mui/material/ListItemButton'
-import bewerbungsfoto from "../pics/Bewerbungsfoto-XiaoyanHou.jpg"
+const education = [
+  ['01/2023 – 05/2023', 'Weiterbildung Full-Stack Web & App Development, WBS Coding School'],
+  ['2012 – 2015', 'Master Umweltmanagement, TU Bergakademie Freiberg'],
+  ['2010 – 2011', 'B.Sc. Umweltingenieurwesen, Hochschule Lübeck'],
+  ['2007 – 2010', 'B.Sc. Chemieingenieurwesen, East China University of Science and Technology']
+]
 
-export default function AboutMe ({ aboutSection }) {
-  const frontend = ['HTML5', 'CSS3', 'JS', 'REACT', 'MUI', 'BOOTSTRAP']
+export default function AboutMe () {
   return (
-    <div style={{ width: '100%', border: 'solid white' }} ref={aboutSection}>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          p: 1,
-          my: 5,
-          bgcolor: 'background.paper',
-          borderRadius: 1,
-          width: '100%',
-          textAlign: 'center'
-        }}
-      >
-        <Container sx={{ mb: 5, fontSize: '3em', fontWeight: 'bold' }}>
-          About Me
-        </Container>
-        <Container>
-          I'm a result-driven web developer passionate about software
-          architecture and design who can realise elegant projects from ground
-          up.
-          <br />
-          Connect with me, and let's create something special.
-        </Container>
-        <Container sx={{ mb: 5 }}>
-          <img
-            src={bewerbungsfoto}
-            style={{ borderRadius: '90%', width: '12em', marginTop: '2em' }}
-          />
-        </Container>
-        {/* <Container sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Card xs={12} sm={4}>
-            <List
-              dense
-              sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
-            >
-              <ListItem>
-                <ListItemButton
-                  sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    border:"solid"
-                  
-                  }}
-                >
-                  <ListItemAvatar sx={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    
-                  
-                  }}>
-                    <Avatar alt={html5} src={html5} />
-                  </ListItemAvatar>
-                  <Typography sx={{ fontSize: '10px' }}>HMTL5</Typography>
-                </ListItemButton>
-              </ListItem>
+    <section className='content-section' id='lebenslauf' aria-labelledby='lebenslauf-titel'>
+      <h2 id='lebenslauf-titel'>Lebenslauf</h2>
+      <p className='section-intro'>
+        Ich habe über drei Jahre Berufserfahrung in der Webentwicklung und Systemintegration.
+        Mein Schwerpunkt liegt auf React und TypeScript, ergänzt durch Node.js- und AWS-Lambda-APIs,
+        REST- und SAP-OData-Integrationen sowie Python und FastAPI aus einem Eigenprojekt.
+        Claude Code nutze ich regelmäßig im Entwicklungsalltag.
+      </p>
 
-              <ListItem>
-                <ListItemButton>
-                  <ListItemAvatar>
-                    <Avatar alt='css3' src={css3} />
-                  </ListItemAvatar>
-                  <ListItemText primary='css3' />
-                </ListItemButton>
-              </ListItem>
-            </List>
-          </Card>
-          <Card xs={12} sm={4}>
-            s
-          </Card>
-          <Card xs={12} sm={4}>
-            s
-          </Card>
-        </Container> */}
-        <Stack
-          direction='row'
-          spacing={2}
-          useFlexGap
-          flexWrap='wrap'
-          sx={{ display: 'flex', justifyContent: 'center' }}
-        >
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='html5' src={html5} />
-            <Typography variant='caption'>HTML5</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='css' src={css3} />
-            <Typography variant='caption'>CSS3</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='js' src={javascript} />
-            <Typography variant='caption'>JS</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='bootstrap' src={bootstrap} />
-            <Typography variant='caption'>BOOTSTRAP</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='react' src={reactlogo} />
-            <Typography variant='caption'>REACT</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='mui' src={mui} />
-            <Typography variant='caption'>MUI</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='nodejs' src={nodejs} />
-            <Typography variant='caption'>NODEJS</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='expressjs' src={expressjs} />
-            <Typography variant='caption'>EXPRESSJS</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='mongodb' src={mongodb} />
-            <Typography variant='caption'>MONGODB</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='git' src={git} />
-            <Typography variant='caption'>GIT</Typography>
-          </List>
-          <List
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center'
-            }}
-          >
-            <Avatar alt='github' src={githublogo} />
-            <Typography variant='caption'>GITHUB</Typography>
-          </List>
-        </Stack>
-        <Box sx={{ my: 2, textAlign: 'center' }}>
-          <Button
-            variant='outlined'
-            color='primary'
-            target='_blank'
-            href="https://drive.google.com/file/d/152PGrEzAHJgVJe-YRr1ThmMCPJNyEQlF/view"
-          >
-            View Resume
-          </Button>
-        </Box>
-      </Box>
-      {/* <><Container style={{display:"flex", justifyContent: 'center'}}>
-      <Box
-        textAlign='center'
-        sx={{ m: 5, fontSize: '3em', fontWeight: 'bold' }}
-      >
-        About Me
-      </Box>
-      <hr></hr>
-      <Container sx={{m:5}}
-      >
-        
-      </Container>
-      <Container>
-        
-         
-      </Container>
-      </Container> */}
-    </div>
+      <h3>Berufserfahrung</h3>
+      <div className='experience-list'>
+        {experience.map(({ role, company, period, intro, highlights }) => (
+          <article className='experience-entry' key={company}>
+            <p className='entry-period'>{period}</p>
+            <h4>{role}</h4>
+            <p className='entry-company'>{company}</p>
+            {intro && <p>{intro}</p>}
+            <ul>
+              {highlights.map(highlight => <li key={highlight}>{highlight}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <h3>Technische Kenntnisse</h3>
+      <dl className='skills-grid'>
+        {skills.map(([label, technologies]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{technologies}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3>Ausbildung und Weiterbildung</h3>
+      <ul className='education-list'>
+        {education.map(([period, qualification]) => (
+          <li key={qualification}><span className='entry-period'>{period}</span> {qualification}</li>
+        ))}
+      </ul>
+
+      <h3>Weitere Angaben</h3>
+      <ul className='education-list'>
+        <li>Deutsch und Englisch – verhandlungssicher · Chinesisch – Muttersprache</li>
+        <li><span className='entry-period'>10/2015 – 07/2021</span> Familiäre Auszeit</li>
+      </ul>
+    </section>
   )
 }

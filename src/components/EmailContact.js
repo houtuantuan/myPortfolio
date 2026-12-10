@@ -7,30 +7,29 @@ const USER_ID = process.env.REACT_APP_EMAILJS_USERID
 const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATEID
 const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICEID
 
-console.log(USER_ID)
 const schema = {
   name: {
-    presence: { allowEmpty: false, message: 'is required' },
+    presence: { allowEmpty: false, message: 'ist erforderlich' },
     length: {
       maximum: 128
     }
   },
   email: {
-    presence: { allowEmpty: false, message: 'is required' },
+    presence: { allowEmpty: false, message: 'ist erforderlich' },
     email: true,
     length: {
       maximum: 300
     }
   },
   message: {
-    presence: { allowEmpty: false, message: 'is required' },
+    presence: { allowEmpty: false, message: 'ist erforderlich' },
     length: {
       maximum: 300
     }
   }
 }
 
-const EmailContact = ({ contactSection }) => {
+const EmailContact = () => {
   const [emailIsSent, setEmailIsSent] = useState(false)
 
   const sendEmail = e => {
@@ -73,30 +72,26 @@ const EmailContact = ({ contactSection }) => {
 
   const handleChange = e => {
     e.persist()
-    console.log(1111)
     setFormState(formState => ({
       ...formState,
       values: {
         ...formState.values,
         [e.target.name]:
-          e.target.type === 'checkbox' ? e.target.checked : e.target.value,
-        [e.target.message]: e.target.value
+          e.target.value
       },
       touched: {
         ...formState.touched,
-        [e.target.name]: true,
-        [e.target.message]: true
+        [e.target.name]: true
       }
     }))
-    console.log(222)
   }
 
   const hasError = field =>
     formState.touched[field] && formState.errors[field] ? true : false
 
   return (
-    <div ref={contactSection}>
-      <form headers='application/json' name='contact-form' onSubmit={sendEmail}>
+    <div>
+      <form name='contact-form' onSubmit={sendEmail}>
         <Card
           style={{
             height: '100%',
@@ -110,15 +105,14 @@ const EmailContact = ({ contactSection }) => {
         >
           <Grid container spacing={2}>
             <Grid item xs={12} sx={{ margin: '1em' }}>
-              <Typography variant='h4' align='center' sx={{ fontSize: '3em' }}>
-                <strong>Contact me</strong>
+              <Typography id='kontakt-titel' component='h2' variant='h4' align='center'>
+                <strong>Kontakt</strong>
               </Typography>
             </Grid>
             <Grid item xs={12} sm={12}>
               <Typography>
-                Contact via E-Mail:
-                <strong>xiaoyan.hou@hotmail.com </strong>
-                <br /> or leave a message
+                Schreiben Sie mir an <a href='mailto:xiaoyan.hou@hotmail.com'>xiaoyan.hou@hotmail.com</a>
+                <br /> oder nutzen Sie das Kontaktformular.
               </Typography>
             </Grid>
 
@@ -140,8 +134,8 @@ const EmailContact = ({ contactSection }) => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField
-                placeholder='E-mail'
-                label='E-mail *'
+                placeholder='E-Mail'
+                label='E-Mail *'
                 variant='outlined'
                 size='medium'
                 name='email'
@@ -157,10 +151,10 @@ const EmailContact = ({ contactSection }) => {
             </Grid>
             <Grid item xs={12}>
               <TextField
-                placeholder='message'
+                placeholder='Nachricht'
                 multiline
                 rows={4}
-                label='Message *'
+                label='Nachricht *'
                 variant='outlined'
                 size='medium'
                 name='message'
@@ -182,7 +176,7 @@ const EmailContact = ({ contactSection }) => {
                   marginTop: '1em'
                 }}
               >
-                <Typography>Your message has been sent.</Typography>
+                <Typography>Ihre Nachricht wurde gesendet.</Typography>
               </Grid>
             ) : (
               <></>
@@ -204,7 +198,7 @@ const EmailContact = ({ contactSection }) => {
                 color='primary'
                 disabled={!formState.isValid}
               >
-                Send
+                Senden
               </Button>
             </Grid>
           </Grid>
